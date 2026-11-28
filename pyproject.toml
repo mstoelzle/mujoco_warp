@@ -33,27 +33,6 @@ dependencies = [
     "warp-lang>=1.15",
 ]
 
-[[tool.uv.index]]
-url = "https://pypi.org/simple"
-default = true
-
-[[tool.uv.index]]
-name = "nvidia"
-url = "https://pypi.nvidia.com/"
-explicit = true
-
-[[tool.uv.index]]
-name = "mujoco"
-url = "https://py.mujoco.org/"
-
-[tool.uv]
-# mjviser depends on the mujoco metapackage, but only needs mujoco-core
-override-dependencies = ["mujoco ; python_version < '0'"]
-
-[tool.uv.sources]
-warp-lang = {index = "nvidia"}
-mujoco-core = {index = "mujoco"}
-
 [project.optional-dependencies]
 # mjwarp-viewer and mjwarp-record
 viewer = [
